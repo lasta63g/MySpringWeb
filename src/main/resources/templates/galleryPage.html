@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gallery Page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+<body>
+
+<nav th:replace="~{navbar :: navbar}"></nav>
+
+<h1>Welcome Gallery Page!!!</h1>
+<hr>
+
+<form method="POST" action="galleryPost" enctype="multipart/form-data">
+    <input type="file" name="imgFile">
+    <input type="submit" value="Upload Image">
+</form>
+
+<hr>
+<h4>Images from TiDB: </h4>
+
+<span th:each="image : ${session.images}">
+
+    <img th:src=" 'data:image/jpeg;base64,' + ${image.getImage()}" width="200" height="200">
+
+</span>
+</body>
+</html>
